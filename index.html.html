@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Global Trade Simulation — Student Reference</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    /* Custom scrollbar for clean tables on mobile */
+    .table-scroll::-webkit-scrollbar {
+      height: 6px;
+    }
+    .table-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    .table-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen">
+
+  <!-- Header -->
+  <header class="bg-slate-900 text-white shadow-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <span class="inline-block text-xs font-semibold uppercase tracking-wider bg-blue-500/20 text-blue-200 px-2.5 py-1 rounded-full mb-2">
+            Classroom Simulation Reference
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Global Trade Simulation</h1>
+          <p class="text-slate-300 text-sm sm:text-base mt-1">Rules, Country Values, Trade Partners &amp; Live Score Tracker</p>
+        </div>
+        <div class="flex items-center gap-2 bg-slate-800/80 border border-slate-700 rounded-xl px-4 py-2.5 text-xs sm:text-sm">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span class="text-slate-200">Round events announced live by teacher</span>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex flex-wrap gap-2 mt-6" role="tablist" aria-label="Simulation Sections">
+        <button id="tab-btn-rules" onclick="switchTab('rules')" role="tab" aria-selected="true"
+          class="tab-btn flex-1 sm:flex-none px-4 sm:px-5 py-2.5 rounded-xl font-semibold text-sm transition-all bg-white text-slate-900 shadow">
+          1. Rules &amp; Score Sheet
+        </button>
+        <button id="tab-btn-countries" onclick="switchTab('countries')" role="tab" aria-selected="false"
+          class="tab-btn flex-1 sm:flex-none px-4 sm:px-5 py-2.5 rounded-xl font-semibold text-sm transition-all bg-slate-800 text-slate-200 hover:bg-slate-700">
+          2. 12 Countries
+        </button>
+        <button id="tab-btn-partners" onclick="switchTab('partners')" role="tab" aria-selected="false"
+          class="tab-btn flex-1 sm:flex-none px-4 sm:px-5 py-2.5 rounded-xl font-semibold text-sm transition-all bg-slate-800 text-slate-200 hover:bg-slate-700">
+          3. Partner Quick-Look
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== TAB 1: RULES & SCORING ==================== -->
+    <section id="tab-rules" class="tab-panel space-y-6">
+
+      <!-- Quick Start Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center mb-3">1</div>
+          <h2 class="font-bold text-slate-900 text-base">Your Goal</h2>
+          <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+            Trade away your <span class="font-semibold text-slate-800">surplus goods</span> (<span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-semibold text-xs">+0</span> or <span class="px-1.5 py-0.5 rounded bg-blue-100 text-blue-800 font-semibold text-xs">+1</span>) and collect <span class="font-semibold text-slate-800">high-value goods</span> (<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold text-xs">+2</span>, <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold text-xs">+3</span>, or <span class="px-1.5 py-0.5 rounded bg-emerald-200 text-emerald-900 font-semibold text-xs">+4</span>).
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 font-bold flex items-center justify-center mb-3">2</div>
+          <h2 class="font-bold text-slate-900 text-base">3 Simple Rules</h2>
+          <ul class="text-sm text-slate-600 mt-1.5 space-y-1.5 leading-relaxed list-disc list-inside">
+            <li>No trading identical cards (e.g., Oil for Oil).</li>
+            <li>No back-and-forth trade-backs with the same partner.</li>
+            <li>Log bonuses/penalties each round, but <strong>wait until the end</strong> to count card values!</li>
+          </ul>
+        </div>
+
+        <div class="bg-gradient-to-br from-blue-600 to-slate-900 text-white rounded-2xl p-5 shadow-sm">
+          <div class="inline-block text-xs font-semibold uppercase tracking-wider bg-white/15 px-2.5 py-1 rounded-full mb-2.5">
+            Bonus Rule Banner
+          </div>
+          <h2 class="font-bold text-base">Free Trade Agreement (FTA)</h2>
+          <p class="text-sm text-blue-100 mt-1.5 leading-relaxed">
+            Earn <strong class="text-white">+1 bonus point per card received</strong> in a completed trade with one of your listed FTA partners.
+          </p>
+        </div>
+      </div>
+
+      <!-- Surprise-Safe Trade Balance Sheet -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 bg-slate-50">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Trade Balance Sheet Tracker</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Type directly into the table to track your 6 rounds. Round events remain hidden until announced!</p>
+          </div>
+          <button onclick="resetBalanceSheet()" class="self-start sm:self-auto text-xs font-semibold text-slate-600 hover:text-slate-900 bg-white border border-slate-300 px-3 py-1.5 rounded-lg hover:bg-slate-100 transition">
+            Clear Sheet
+          </button>
+        </div>
+
+        <div class="overflow-x-auto table-scroll">
+          <table class="w-full text-left border-collapse min-w-[600px]">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 text-xs uppercase tracking-wider border-b border-slate-200">
+                <th class="py-3 px-4 w-24">Round</th>
+                <th class="py-3 px-4">Who &amp; What You Traded <span class="font-normal normal-case text-slate-500">(Required for bonuses)</span></th>
+                <th class="py-3 px-4 w-32 text-center text-emerald-800 bg-emerald-50/60">Bonus (+)</th>
+                <th class="py-3 px-4 w-32 text-center text-rose-800 bg-rose-50/60">Penalty (-)</th>
+              </tr>
+            </thead>
+            <tbody id="balance-sheet-body" class="divide-y divide-slate-200 text-sm">
+              <!-- Populated by JS for Rounds 1-6 -->
+            </tbody>
+            <tfoot>
+              <tr class="bg-slate-900 text-white font-bold">
+                <td colspan="2" class="py-3.5 px-4 text-right text-sm">
+                  Running Totals &rarr;
+                </td>
+                <td class="py-3.5 px-4 text-center bg-emerald-900/50">
+                  <div class="text-[10px] uppercase tracking-wider text-emerald-200 font-semibold">Box A: Bonuses</div>
+                  <div id="total-bonus-display" class="text-lg">0</div>
+                </td>
+                <td class="py-3.5 px-4 text-center bg-rose-900/50">
+                  <div class="text-[10px] uppercase tracking-wider text-rose-200 font-semibold">Box B: Penalties</div>
+                  <div id="total-penalty-display" class="text-lg">0</div>
+                </td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+
+      <!-- End-of-Game Final Score Calculator -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">End-of-Game Final Score Calculator</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Wait until Round 6 ends to count your physical cards and enter Box C (or use the mini-calculator inside Tab 2).</p>
+          </div>
+          <span class="inline-block text-xs font-semibold bg-amber-100 text-amber-800 px-3 py-1 rounded-full">
+            Box A + Box C &minus; Box B = Final Score
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-7 gap-3 items-center">
+          <div class="sm:col-span-2 bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-center">
+            <div class="text-xs font-semibold text-emerald-700 uppercase tracking-wider">Box A: Total Bonuses</div>
+            <div id="calc-box-a" class="text-2xl font-extrabold text-emerald-900 mt-1">0</div>
+          </div>
+
+          <div class="text-center font-extrabold text-2xl text-slate-400">+</div>
+
+          <div class="sm:col-span-2 bg-blue-50 border border-blue-200 rounded-xl p-3.5 text-center">
+            <label for="input-box-c" class="block text-xs font-semibold text-blue-700 uppercase tracking-wider mb-1">Box C: Total Card Value</label>
+            <input id="input-box-c" type="number" min="0" value="0" oninput="updateFinalScore()"
+              class="w-full text-center text-2xl font-extrabold text-blue-900 bg-white border border-blue-300 rounded-lg py-1 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+
+          <div class="hidden sm:block text-center font-extrabold text-2xl text-slate-400">&minus;</div>
+
+          <div class="sm:col-span-1 bg-rose-50 border border-rose-200 rounded-xl p-4 text-center">
+            <div class="text-[11px] font-semibold text-rose-700 uppercase tracking-wider">Box B</div>
+            <div id="calc-box-b" class="text-xl font-extrabold text-rose-900 mt-1">0</div>
+          </div>
+        </div>
+
+        <div class="mt-4 bg-slate-900 text-white rounded-xl p-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+          <span class="font-semibold text-sm sm:text-base text-slate-200">Your Final Simulation Score</span>
+          <span id="final-score-display" class="text-3xl sm:text-4xl font-extrabold text-emerald-400 tracking-tight">0</span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== TAB 2: 12 COUNTRIES ==================== -->
+    <section id="tab-countries" class="tab-panel hidden space-y-6">
+
+      <!-- Selector Bar -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+          <label for="country-select" class="text-sm font-bold text-slate-700 whitespace-nowrap">Select Your Country:</label>
+          <select id="country-select" onchange="selectCountry(this.value)"
+            class="w-full sm:max-w-xs bg-slate-50 border border-slate-300 text-slate-900 text-sm font-semibold rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <!-- Populated by JS -->
+          </select>
+        </div>
+
+        <!-- Clickable Pills -->
+        <div id="country-pills" class="flex flex-wrap gap-2">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Selected Country Detail Card -->
+      <div id="country-detail-card" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+    </section>
+
+    <!-- ==================== TAB 3: PARTNER QUICK-LOOK ==================== -->
+    <section id="tab-partners" class="tab-panel hidden space-y-5">
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Trading Partner Quick-Look Matrix</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Quickly find who gives you Free Trade Agreement (FTA) bonus points.</p>
+          </div>
+          <div class="relative w-full sm:w-72">
+            <input id="partner-search" type="text" oninput="filterPartners()" placeholder="Search a country (e.g., Japan)..."
+              class="w-full bg-slate-50 border border-slate-300 rounded-xl pl-3.5 pr-9 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <button onclick="document.getElementById('partner-search').value=''; filterPartners();" aria-label="Clear search"
+              class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-sm font-bold">
+              &times;
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto table-scroll">
+          <table class="w-full text-left border-collapse min-w-[580px]">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 text-xs uppercase tracking-wider border-b border-slate-200">
+                <th class="py-3 px-4 w-44">Country</th>
+                <th class="py-3 px-4">Free Trade Bonus Partners (+1 per card)</th>
+                <th class="py-3 px-4 w-64">Special Good Bonus</th>
+              </tr>
+            </thead>
+            <tbody id="partner-matrix-body" class="divide-y divide-slate-200 text-sm">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 pb-8 text-center text-xs text-slate-400">
+    Global Trade Simulation Student Reference &bull; Designed for Canvas LMS &amp; Offline Classroom Use
+  </footer>
+
+  <script>
+    // Ordered list of all 12 trade goods
+    const GOODS_LIST = [
+      "Technology", "Furniture", "Steel", "Chemicals",
+      "Copper", "Plastic", "Aircraft", "Aluminum",
+      "Medical Supplies", "Oil", "Cosmetics", "Gems"
+    ];
+
+    // Exact data for all 12 countries (no numbers altered, no Round 6 spoilers)
+    const COUNTRIES = {
+      "China": {
+        summary: "Largest export economy in the world.",
+        partners: ["Australia", "Chile", "Russia", "Saudi Arabia"],
+        partnerNote: "+1 per card",
+        special: null,
+        goods: {
+          "Technology": [0, 25], "Furniture": [1, 15], "Steel": [1, 15], "Chemicals": [1, 15],
+          "Copper": [3, 0], "Plastic": [1, 15], "Aircraft": [2, 0], "Aluminum": [2, 0],
+          "Medical Supplies": [3, 0], "Oil": [4, 0], "Cosmetics": [2, 0], "Gems": [2, 0]
+        }
+      },
+      "Mexico": {
+        summary: "9th largest export economy; more FTAs than any other country.",
+        partners: ["Canada", "USA", "Australia", "Germany", "France", "Japan", "Chile"],
+        partnerNote: "+1 per card",
+        special: null,
+        goods: {
+          "Technology": [0, 25], "Furniture": [1, 15], "Steel": [4, 0], "Chemicals": [3, 0],
+          "Copper": [2, 0], "Plastic": [1, 15], "Aircraft": [2, 0], "Aluminum": [3, 0],
+          "Medical Supplies": [2, 0], "Oil": [1, 15], "Cosmetics": [2, 0], "Gems": [1, 15]
+        }
+      },
+      "Canada": {
+        summary: "12th largest export economy; part of USMCA.",
+        partners: ["Mexico", "USA", "Australia", "France"],
+        partnerNote: "+1 per card",
+        special: null,
+        goods: {
+          "Technology": [4, 0], "Furniture": [2, 0], "Steel": [3, 0], "Chemicals": [1, 15],
+          "Copper": [2, 0], "Plastic": [1, 15], "Aircraft": [1, 15], "Aluminum": [1, 15],
+          "Medical Supplies": [2, 0], "Oil": [0, 25], "Cosmetics": [3, 0], "Gems": [3, 0]
+        }
+      },
+      "USA": {
+        summary: "3rd largest export economy in the world.",
+        partners: ["Mexico", "Canada", "Chile", "Australia", "Saudi Arabia"],
+        partnerNote: "+1 per card",
+        special: null,
+        goods: {
+          "Technology": [0, 25], "Furniture": [3, 0], "Steel": [1, 15], "Chemicals": [1, 15],
+          "Copper": [2, 0], "Plastic": [2, 0], "Aircraft": [1, 15], "Aluminum": [2, 0],
+          "Medical Supplies": [1, 15], "Oil": [4, 0], "Cosmetics": [3, 0], "Gems": [3, 0]
+        }
+      },
+      "Germany": {
+        summary: "2nd largest export economy in the world.",
+        partners: ["France", "Canada", "Mexico", "South Africa", "Japan"],
+        partnerNote: "+1 per card",
+        special: null,
+        goods: {
+          "Technology": [4, 0], "Furniture": [2, 0], "Steel": [1, 15], "Chemicals": [3, 0],
+          "Copper": [2, 0], "Plastic": [1, 15], "Aircraft": [1, 15], "Aluminum": [2, 0],
+          "Medical Supplies": [0, 25], "Oil": [3, 0], "Cosmetics": [3, 0], "Gems": [1, 15]
+        }
+      },
+      "Saudi Arabia": {
+        summary: "26th largest export economy; major crude oil exporter with strong ties to China, Japan, and the USA.",
+        partners: ["China", "Japan", "USA"],
+        partnerNote: "+1 per card",
+        special: "+3 points whenever trading Oil for Aircraft.",
+        goods: {
+          "Technology": [4, 0], "Furniture": [2, 0], "Steel": [3, 0], "Chemicals": [1, 15],
+          "Copper": [1, 15], "Plastic": [1, 15], "Aircraft": [3, 0], "Aluminum": [1, 15],
+          "Medical Supplies": [3, 0], "Oil": [0, 25], "Cosmetics": [2, 0], "Gems": [2, 0]
+        }
+      },
+      "South Africa": {
+        summary: "34th largest export economy; BRICS partner with Russia and EU trade ties.",
+        partners: ["France", "Germany", "Russia"],
+        partnerNote: "+1 bonus",
+        special: "+1 bonus when trading Gems to USA or Australia.",
+        goods: {
+          "Technology": [1, 15], "Furniture": [1, 15], "Steel": [2, 0], "Chemicals": [2, 0],
+          "Copper": [1, 15], "Plastic": [3, 0], "Aircraft": [2, 0], "Aluminum": [3, 0],
+          "Medical Supplies": [3, 0], "Oil": [4, 0], "Cosmetics": [1, 15], "Gems": [0, 25]
+        }
+      },
+      "Australia": {
+        summary: "20th largest export economy.",
+        partners: ["China", "Japan", "Chile", "Canada", "Mexico", "USA"],
+        partnerNote: "+1 per card",
+        special: null,
+        goods: {
+          "Technology": [3, 0], "Furniture": [1, 15], "Steel": [3, 0], "Chemicals": [1, 15],
+          "Copper": [2, 0], "Plastic": [2, 0], "Aircraft": [2, 0], "Aluminum": [1, 15],
+          "Medical Supplies": [3, 0], "Oil": [4, 0], "Cosmetics": [1, 15], "Gems": [0, 25]
+        }
+      },
+      "Chile": {
+        summary: "One of the largest networks of free trade agreements.",
+        partners: ["USA", "Canada", "Mexico", "Japan", "China", "Australia"],
+        partnerNote: "+1 per card",
+        special: null,
+        goods: {
+          "Technology": [3, 0], "Furniture": [1, 15], "Steel": [3, 0], "Chemicals": [1, 15],
+          "Copper": [0, 25], "Plastic": [2, 0], "Aircraft": [2, 0], "Aluminum": [1, 15],
+          "Medical Supplies": [3, 0], "Oil": [4, 0], "Cosmetics": [2, 0], "Gems": [1, 15]
+        }
+      },
+      "France": {
+        summary: "6th largest export economy in the world.",
+        partners: ["Germany", "Canada", "South Africa", "Japan"],
+        partnerNote: "+1 per card",
+        special: null,
+        goods: {
+          "Technology": [1, 15], "Furniture": [2, 0], "Steel": [3, 0], "Chemicals": [3, 0],
+          "Copper": [3, 0], "Plastic": [1, 15], "Aircraft": [0, 25], "Aluminum": [2, 0],
+          "Medical Supplies": [1, 15], "Oil": [4, 0], "Cosmetics": [1, 15], "Gems": [2, 0]
+        }
+      },
+      "Japan": {
+        summary: "4th largest export economy; most complex economy.",
+        partners: ["Australia", "Chile", "Mexico", "France", "Germany", "Saudi Arabia"],
+        partnerNote: "+1 per card",
+        special: null,
+        goods: {
+          "Technology": [0, 25], "Furniture": [2, 0], "Steel": [1, 15], "Chemicals": [2, 0],
+          "Copper": [2, 0], "Plastic": [3, 0], "Aircraft": [1, 15], "Aluminum": [1, 15],
+          "Medical Supplies": [1, 15], "Oil": [4, 0], "Cosmetics": [3, 0], "Gems": [3, 0]
+        }
+      },
+      "Russia": {
+        summary: "14th largest export economy; key energy and BRICS trade ties with China and South Africa.",
+        partners: ["China", "South Africa"],
+        partnerNote: "+1 per card",
+        special: "+1 bonus whenever trading Medical Supplies to any country.",
+        goods: {
+          "Technology": [4, 0], "Furniture": [1, 15], "Steel": [3, 0], "Chemicals": [2, 0],
+          "Copper": [1, 15], "Plastic": [3, 0], "Aircraft": [2, 0], "Aluminum": [1, 15],
+          "Medical Supplies": [1, 15], "Oil": [0, 25], "Cosmetics": [2, 0], "Gems": [2, 0]
+        }
+      }
+    };
+
+    let currentCountry = "China";
+    let countryCardCounts = {};
+
+    // Tab switching
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('tab-' + tabName).classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('bg-white', 'text-slate-900', 'shadow');
+        btn.classList.add('bg-slate-800', 'text-slate-200', 'hover:bg-slate-700');
+        btn.setAttribute('aria-selected', 'false');
+      });
+
+      const activeBtn = document.getElementById('tab-btn-' + tabName);
+      activeBtn.classList.remove('bg-slate-800', 'text-slate-200', 'hover:bg-slate-700');
+      activeBtn.classList.add('bg-white', 'text-slate-900', 'shadow');
+      activeBtn.setAttribute('aria-selected', 'true');
+    }
+
+    // Build surprise-safe Balance Sheet (Rounds 1-6)
+    function initBalanceSheet() {
+      const tbody = document.getElementById('balance-sheet-body');
+      tbody.innerHTML = '';
+      for (let i = 1; i <= 6; i++) {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50/70 transition';
+        tr.innerHTML = `
+          <td class="py-2.5 px-4 font-bold text-slate-800">Round ${i}</td>
+          <td class="py-2.5 px-4">
+            <input type="text" placeholder="e.g., Traded 5 Oil to Canada for 5 Tech"
+              class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </td>
+          <td class="py-2.5 px-4 bg-emerald-50/30">
+            <input type="number" min="0" value="0" data-type="bonus" oninput="updateTotals()"
+              class="w-full text-center font-semibold text-emerald-800 bg-white border border-emerald-200 rounded-lg py-1.5 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </td>
+          <td class="py-2.5 px-4 bg-rose-50/30">
+            <input type="number" min="0" value="0" data-type="penalty" oninput="updateTotals()"
+              class="w-full text-center font-semibold text-rose-800 bg-white border border-rose-200 rounded-lg py-1.5 focus:outline-none focus:ring-2 focus:ring-rose-500" />
+          </td>
+        `;
+        tbody.appendChild(tr);
+      }
+    }
+
+    function updateTotals() {
+      let totalBonus = 0;
+      let totalPenalty = 0;
+      document.querySelectorAll('#balance-sheet-body input[data-type="bonus"]').forEach(el => {
+        totalBonus += Math.max(0, parseInt(el.value, 10) || 0);
+      });
+      document.querySelectorAll('#balance-sheet-body input[data-type="penalty"]').forEach(el => {
+        totalPenalty += Math.max(0, parseInt(el.value, 10) || 0);
+      });
+
+      document.getElementById('total-bonus-display').textContent = totalBonus;
+      document.getElementById('total-penalty-display').textContent = totalPenalty;
+      document.getElementById('calc-box-a').textContent = totalBonus;
+      document.getElementById('calc-box-b').textContent = totalPenalty;
+      updateFinalScore();
+    }
+
+    function updateFinalScore() {
+      const boxA = parseInt(document.getElementById('calc-box-a').textContent, 10) || 0;
+      const boxB = parseInt(document.getElementById('calc-box-b').textContent, 10) || 0;
+      const boxC = parseInt(document.getElementById('input-box-c').value, 10) || 0;
+      document.getElementById('final-score-display').textContent = boxA + boxC - boxB;
+    }
+
+    function resetBalanceSheet() {
+      document.querySelectorAll('#balance-sheet-body input[type="text"]').forEach(el => el.value = '');
+      document.querySelectorAll('#balance-sheet-body input[type="number"]').forEach(el => el.value = '0');
+      document.getElementById('input-box-c').value = '0';
+      updateTotals();
+    }
+
+    // Build Country Selector & Pills
+    function initCountrySelector() {
+      const select = document.getElementById('country-select');
+      const pills = document.getElementById('country-pills');
+      select.innerHTML = '';
+      pills.innerHTML = '';
+
+      Object.keys(COUNTRIES).forEach(name => {
+        const opt = document.createElement('option');
+        opt.value = name;
+        opt.textContent = name;
+        select.appendChild(opt);
+
+        const btn = document.createElement('button');
+        btn.id = 'pill-' + name.replace(/\s+/g, '-');
+        btn.textContent = name;
+        btn.onclick = () => selectCountry(name);
+        btn.className = 'country-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition';
+        pills.appendChild(btn);
+      });
+
+      selectCountry('China');
+    }
+
+    function getValueBadge(val) {
+      if (val >= 3) {
+        return {
+          badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+          rowClass: 'bg-emerald-50/40',
+          label: 'High Value — Want!'
+        };
+      } else if (val === 2) {
+        return {
+          badgeClass: 'bg-amber-100 text-amber-800 border-amber-200',
+          rowClass: 'bg-amber-50/30',
+          label: 'Medium Value'
+        };
+      } else {
+        return {
+          badgeClass: val === 0 ? 'bg-slate-200 text-slate-700 border-slate-300' : 'bg-blue-100 text-blue-800 border-blue-200',
+          rowClass: '',
+          label: 'Surplus — Trade Away!'
+        };
+      }
+    }
+
+    function selectCountry(name) {
+      currentCountry = name;
+      countryCardCounts = {};
+      document.getElementById('country-select').value = name;
+
+      document.querySelectorAll('.country-pill').forEach(btn => {
+        btn.classList.remove('bg-slate-900', 'text-white', 'border-slate-900');
+        btn.classList.add('bg-slate-50', 'text-slate-700', 'border-slate-200', 'hover:bg-slate-100');
+      });
+      const activePill = document.getElementById('pill-' + name.replace(/\s+/g, '-'));
+      if (activePill) {
+        activePill.classList.remove('bg-slate-50', 'text-slate-700', 'border-slate-200', 'hover:bg-slate-100');
+        activePill.classList.add('bg-slate-900', 'text-white', 'border-slate-900');
+      }
+
+      const data = COUNTRIES[name];
+      const partnerBadges = data.partners.length
+        ? data.partners.map(p => `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-800 border border-blue-200">${p}</span>`).join('')
+        : `<span class="text-xs text-slate-500 italic">No general FTA partner list — see Special Good Bonus below.</span>`;
+
+      const specialHtml = data.special
+        ? `<div class="mt-3 flex items-start gap-2 bg-amber-50 border border-amber-200 text-amber-900 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm">
+             <span class="font-bold">★ Special Bonus:</span>
+             <span>${data.special}</span>
+           </div>`
+        : '';
+
+      const rowsHtml = GOODS_LIST.map(good => {
+        const [val, startCards] = data.goods[good];
+        const style = getValueBadge(val);
+        countryCardCounts[good] = 0;
+        const safeId = good.replace(/\s+/g, '-');
+        return `
+          <tr class="${style.rowClass} hover:bg-slate-100/60 transition">
+            <td class="py-2.5 px-4 font-semibold text-slate-900">${good}</td>
+            <td class="py-2.5 px-4">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold border ${style.badgeClass}">
+                +${val}
+              </span>
+              <span class="hidden sm:inline-block ml-2 text-xs text-slate-500">${style.label}</span>
+            </td>
+            <td class="py-2.5 px-4 text-center font-medium text-slate-700">${startCards}</td>
+            <td class="py-2.5 px-4">
+              <input type="number" min="0" value="0" data-good="${good}" oninput="updateCountryCalc()"
+                class="w-20 mx-auto block text-center bg-white border border-slate-300 rounded-lg py-1 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </td>
+            <td id="sub-${safeId}" class="py-2.5 px-4 text-right font-bold text-slate-800">0</td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('country-detail-card').innerHTML = `
+        <div class="p-5 sm:p-6 border-b border-slate-200 bg-slate-50/80">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h2 class="text-2xl font-extrabold text-slate-900">${name}</h2>
+              <p class="text-sm text-slate-600 mt-0.5">${data.summary}</p>
+            </div>
+          </div>
+
+          <div class="mt-4">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+              Your Special Bonus Partners ${data.partnerNote ? `(${data.partnerNote})` : ''}
+            </div>
+            <div class="flex flex-wrap gap-1.5">${partnerBadges}</div>
+            ${specialHtml}
+          </div>
+        </div>
+
+        <div class="overflow-x-auto table-scroll">
+          <table class="w-full text-left border-collapse min-w-[560px]">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 text-xs uppercase tracking-wider border-b border-slate-200">
+                <th class="py-3 px-4">Good</th>
+                <th class="py-3 px-4">Point Value</th>
+                <th class="py-3 px-4 text-center">Starting Cards</th>
+                <th class="py-3 px-4 text-center">End-of-Game Cards</th>
+                <th class="py-3 px-4 text-right">Subtotal</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-sm">
+              ${rowsHtml}
+            </tbody>
+            <tfoot>
+              <tr class="bg-slate-900 text-white">
+                <td colspan="4" class="py-3.5 px-4 text-right font-semibold text-sm">
+                  Total Card Value (Box C) &rarr;
+                </td>
+                <td id="country-calc-total" class="py-3.5 px-4 text-right text-xl font-extrabold text-emerald-400">0</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <div class="px-5 py-3.5 bg-blue-50/70 border-t border-blue-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs sm:text-sm">
+          <span class="text-blue-900">Tip: Enter how many cards you hold <strong>after Round 6</strong> to auto-calculate Box C!</span>
+          <button onclick="sendBoxCToCalculator()" class="self-start sm:self-auto bg-blue-600 hover:bg-blue-700 text-white font-semibold px-3.5 py-1.5 rounded-lg transition text-xs">
+            Send Box C to Tab 1 Score Sheet &rarr;
+          </button>
+        </div>
+      `;
+    }
+
+    function updateCountryCalc() {
+      const data = COUNTRIES[currentCountry];
+      let total = 0;
+      document.querySelectorAll('#country-detail-card input[data-good]').forEach(el => {
+        const good = el.getAttribute('data-good');
+        const qty = Math.max(0, parseInt(el.value, 10) || 0);
+        const val = data.goods[good][0];
+        const sub = qty * val;
+        total += sub;
+        const safeId = good.replace(/\s+/g, '-');
+        document.getElementById('sub-' + safeId).textContent = sub;
+      });
+      document.getElementById('country-calc-total').textContent = total;
+    }
+
+    function sendBoxCToCalculator() {
+      const total = parseInt(document.getElementById('country-calc-total').textContent, 10) || 0;
+      document.getElementById('input-box-c').value = total;
+      updateFinalScore();
+      switchTab('rules');
+    }
+
+    // Build Partner Quick-Look Matrix
+    function renderPartnerMatrix(filterText = '') {
+      const tbody = document.getElementById('partner-matrix-body');
+      const query = filterText.trim().toLowerCase();
+      tbody.innerHTML = '';
+
+      Object.keys(COUNTRIES).forEach(name => {
+        const data = COUNTRIES[name];
+        const partnerStr = data.partners.join(' ').toLowerCase();
+        const specialStr = (data.special || '').toLowerCase();
+
+        if (query && !name.toLowerCase().includes(query) && !partnerStr.includes(query) && !specialStr.includes(query)) {
+          return;
+        }
+
+        const badges = data.partners.length
+          ? data.partners.map(p => `<span class="inline-block px-2 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-800 mr-1 mb-1">${p}</span>`).join('')
+          : `<span class="text-xs text-slate-400 italic">None listed</span>`;
+
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50 transition';
+        tr.innerHTML = `
+          <td class="py-3 px-4 font-bold text-slate-900">
+            <button onclick="selectCountry('${name}'); switchTab('countries');" class="text-left hover:text-blue-600 hover:underline">
+              ${name}
+            </button>
+          </td>
+          <td class="py-3 px-4">${badges}</td>
+          <td class="py-3 px-4 text-xs sm:text-sm text-slate-700">
+            ${data.special ? `<span class="inline-block bg-amber-50 border border-amber-200 text-amber-900 rounded-lg px-2.5 py-1 font-medium">${data.special}</span>` : '<span class="text-slate-400">—</span>'}
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      if (!tbody.children.length) {
+        tbody.innerHTML = `<tr><td colspan="3" class="py-6 px-4 text-center text-sm text-slate-500">No countries matched "${filterText}".</td></tr>`;
+      }
+    }
+
+    function filterPartners() {
+      const val = document.getElementById('partner-search').value;
+      renderPartnerMatrix(val);
+    }
+
+    // Initialize app on load
+    window.addEventListener('DOMContentLoaded', () => {
+      initBalanceSheet();
+      initCountrySelector();
+      renderPartnerMatrix();
+    });
+  </script>
+</body>
+</html>
